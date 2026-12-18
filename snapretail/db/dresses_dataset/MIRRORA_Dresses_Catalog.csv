@@ -1,0 +1,41 @@
+product_id,product_name,category,sub_category,gender,primary_color,secondary_color,style,occasion,season,age_group,price,available_sizes,stock_quantity,image_file,description
+SR-D001,Rose Satin Button Blouse,Top,Blouse,Female,Pink,,Elegant,Office / Party,All Season,18-35,899,"{S,M,L,XL}",13,blouses_01.jpg,Rose Satin Button Blouse — blouse from the MIRRORA demo collection.
+SR-D002,Noir Puff-Sleeve Blouse,Top,Blouse,Female,Black,,Elegant,Office / Party,All Season,18-35,999,"{S,M,L,XL}",16,blouses_02.jpg,Noir Puff-Sleeve Blouse — blouse from the MIRRORA demo collection.
+SR-D003,Ivory Ruched Blouse,Top,Blouse,Female,Cream,,Elegant,Office / Party,All Season,18-35,1099,"{S,M,L,XL}",19,blouses_03.jpg,Ivory Ruched Blouse — blouse from the MIRRORA demo collection.
+SR-D004,Forest Green Puff Blouse,Top,Blouse,Female,Dark Green,,Elegant,Office / Party,All Season,18-35,1199,"{S,M,L,XL}",11,blouses_04.jpg,Forest Green Puff Blouse — blouse from the MIRRORA demo collection.
+SR-D005,Midnight Ruched Crop Top,Top,Crop Top,Female,Black,,Trendy,Casual / Party,Summer,18-35,599,"{S,M,L,XL}",14,crop_tops_01.jpg,Midnight Ruched Crop Top — crop top from the MIRRORA demo collection.
+SR-D006,Snow White Ruched Crop Top,Top,Crop Top,Female,White,,Trendy,Casual / Party,Summer,18-35,699,"{S,M,L,XL}",17,crop_tops_02.jpg,Snow White Ruched Crop Top — crop top from the MIRRORA demo collection.
+SR-D007,Cocoa Puff-Sleeve Crop Top,Top,Crop Top,Female,Brown,,Trendy,Casual / Party,Summer,18-35,799,"{S,M,L,XL}",20,crop_tops_03.jpg,Cocoa Puff-Sleeve Crop Top — crop top from the MIRRORA demo collection.
+SR-D008,Sage Green Crop Top,Top,Crop Top,Female,Green,,Trendy,Casual / Party,Summer,18-35,899,"{S,M,L,XL}",12,crop_tops_04.jpg,Sage Green Crop Top — crop top from the MIRRORA demo collection.
+SR-D009,Peach Blossom Sundress,Dress,Midi Dress,Female,Beige,Orange,Casual,Brunch / Party,Summer,18-35,1499,"{S,M,L,XL}",15,dresses_01.jpg,Peach Blossom Sundress — midi dress from the MIRRORA demo collection.
+SR-D010,Ruby Puff-Sleeve Dress,Dress,Midi Dress,Female,Red,,Casual,Brunch / Party,Summer,18-35,1599,"{S,M,L,XL}",18,dresses_02.jpg,Ruby Puff-Sleeve Dress — midi dress from the MIRRORA demo collection.
+SR-D011,Midnight Ditsy Floral Dress,Dress,Midi Dress,Female,Black,White,Casual,Brunch / Party,Summer,18-35,1699,"{S,M,L,XL}",10,dresses_03.jpg,Midnight Ditsy Floral Dress — midi dress from the MIRRORA demo collection.
+SR-D012,Sky Blue Tiered Dress,Dress,Midi Dress,Female,Blue,,Casual,Brunch / Party,Summer,18-35,1799,"{S,M,L,XL}",13,dresses_04.jpg,Sky Blue Tiered Dress — midi dress from the MIRRORA demo collection.
+SR-D013,California 1997 Hoodie,Top,Hoodie,Unisex,Cream,Navy,Streetwear,Casual,Winter,18-35,1299,"{S,M,L,XL}",16,hoodies_01.jpg,California 1997 Hoodie — hoodie from the MIRRORA demo collection.
+SR-D014,Butterfly Black Hoodie,Top,Hoodie,Unisex,Black,Silver,Streetwear,Casual,Winter,18-35,1399,"{S,M,L,XL}",19,hoodies_02.jpg,Butterfly Black Hoodie — hoodie from the MIRRORA demo collection.
+SR-D015,Blush Pink Hoodie,Top,Hoodie,Unisex,Pink,,Streetwear,Casual,Winter,18-35,1499,"{S,M,L,XL}",11,hoodies_03.jpg,Blush Pink Hoodie — hoodie from the MIRRORA demo collection.
+SR-D016,Los Angeles Grey Hoodie,Top,Hoodie,Unisex,Grey,Navy,Streetwear,Casual,Winter,18-35,1599,"{S,M,L,XL}",14,hoodies_04.jpg,Los Angeles Grey Hoodie — hoodie from the MIRRORA demo collection.
+SR-D017,Classic Denim Jacket,Top,Jacket,Unisex,Light Blue,,Casual,Casual / Travel,Winter,18-35,1999,"{S,M,L,XL}",17,jackets_01.jpg,Classic Denim Jacket — jacket from the MIRRORA demo collection.
+SR-D018,Biker Leather Jacket,Top,Jacket,Unisex,Black,,Casual,Casual / Travel,Winter,18-35,2099,"{S,M,L,XL}",20,jackets_02.jpg,Biker Leather Jacket — jacket from the MIRRORA demo collection.
+SR-D019,Tan Utility Jacket,Top,Jacket,Unisex,Tan,,Casual,Casual / Travel,Winter,18-35,2199,"{S,M,L,XL}",12,jackets_03.jpg,Tan Utility Jacket — jacket from the MIRRORA demo collection.
+SR-D020,Blush Utility Jacket,Top,Jacket,Unisex,Pink,,Casual,Casual / Travel,Winter,18-35,2299,"{S,M,L,XL}",15,jackets_04.jpg,Blush Utility Jacket — jacket from the MIRRORA demo collection.
+SR-D021,Marigold Embroidered Kurti,Dress,Kurti,Female,Yellow,White,Ethnic,Festive / Casual,All Season,18-35,999,"{S,M,L,XL}",18,kurtis_01.jpg,Marigold Embroidered Kurti — kurti from the MIRRORA demo collection.
+SR-D022,Rose Embroidered Kurti,Dress,Kurti,Female,Pink,White,Ethnic,Festive / Casual,All Season,18-35,1099,"{S,M,L,XL}",10,kurtis_02.jpg,Rose Embroidered Kurti — kurti from the MIRRORA demo collection.
+SR-D023,Olive Yoke Kurti,Dress,Kurti,Female,Green,Gold,Ethnic,Festive / Casual,All Season,18-35,1199,"{S,M,L,XL}",13,kurtis_03.jpg,Olive Yoke Kurti — kurti from the MIRRORA demo collection.
+SR-D024,Indigo Block-Print Kurti,Dress,Kurti,Female,White,Blue,Ethnic,Festive / Casual,All Season,18-35,1299,"{S,M,L,XL}",16,kurtis_04.jpg,Indigo Block-Print Kurti — kurti from the MIRRORA demo collection.
+SR-D025,Wide-Leg Blue Jeans,Bottom,Jeans,Unisex,Blue,,Casual,Casual / Daily,All Season,18-35,1399,"{28,30,32,34}",19,pants_jeans_01.jpg,Wide-Leg Blue Jeans — jeans from the MIRRORA demo collection.
+SR-D026,Black Wide-Leg Trousers,Bottom,Jeans,Unisex,Black,,Casual,Casual / Daily,All Season,18-35,1499,"{28,30,32,34}",11,pants_jeans_02.jpg,Black Wide-Leg Trousers — jeans from the MIRRORA demo collection.
+SR-D027,Cream Wide-Leg Trousers,Bottom,Jeans,Unisex,Cream,,Casual,Casual / Daily,All Season,18-35,1599,"{28,30,32,34}",14,pants_jeans_03.jpg,Cream Wide-Leg Trousers — jeans from the MIRRORA demo collection.
+SR-D028,Blue Cargo Jeans,Bottom,Jeans,Unisex,Blue,,Casual,Casual / Daily,All Season,18-35,1699,"{28,30,32,34}",17,pants_jeans_04.jpg,Blue Cargo Jeans — jeans from the MIRRORA demo collection.
+SR-D029,White Classic Shirt,Shirt,Casual Shirt,Unisex,White,,Smart Casual,Office / Casual,All Season,18-35,999,"{S,M,L,XL}",20,shirts_01.jpg,White Classic Shirt — casual shirt from the MIRRORA demo collection.
+SR-D030,Sky Blue Oxford Shirt,Shirt,Casual Shirt,Unisex,Light Blue,,Smart Casual,Office / Casual,All Season,18-35,1099,"{S,M,L,XL}",12,shirts_02.jpg,Sky Blue Oxford Shirt — casual shirt from the MIRRORA demo collection.
+SR-D031,Sand Beige Shirt,Shirt,Casual Shirt,Unisex,Beige,,Smart Casual,Office / Casual,All Season,18-35,1199,"{S,M,L,XL}",15,shirts_03.jpg,Sand Beige Shirt — casual shirt from the MIRRORA demo collection.
+SR-D032,Pinstripe Cream Shirt,Shirt,Casual Shirt,Unisex,Cream,Brown,Smart Casual,Office / Casual,All Season,18-35,1299,"{S,M,L,XL}",18,shirts_04.jpg,Pinstripe Cream Shirt — casual shirt from the MIRRORA demo collection.
+SR-D033,Floral Peplum Top,Top,Peplum Top,Female,Cream,Orange,Feminine,Casual / Party,Summer,18-35,799,"{S,M,L,XL}",10,tops_01.jpg,Floral Peplum Top — peplum top from the MIRRORA demo collection.
+SR-D034,Blush Smocked Top,Top,Peplum Top,Female,Pink,,Feminine,Casual / Party,Summer,18-35,899,"{S,M,L,XL}",13,tops_02.jpg,Blush Smocked Top — peplum top from the MIRRORA demo collection.
+SR-D035,Black Sweetheart Top,Top,Peplum Top,Female,Black,,Feminine,Casual / Party,Summer,18-35,999,"{S,M,L,XL}",16,tops_03.jpg,Black Sweetheart Top — peplum top from the MIRRORA demo collection.
+SR-D036,Powder Blue Smocked Top,Top,Peplum Top,Female,Light Blue,,Feminine,Casual / Party,Summer,18-35,1099,"{S,M,L,XL}",19,tops_04.jpg,Powder Blue Smocked Top — peplum top from the MIRRORA demo collection.
+SR-D037,Pink Blossom Tee,Shirt,T-Shirt,Unisex,White,Pink,Casual,Casual / Daily,All Season,18-35,599,"{S,M,L,XL}",11,tshirts_01.jpg,Pink Blossom Tee — t-shirt from the MIRRORA demo collection.
+SR-D038,Butterfly Black Tee,Shirt,T-Shirt,Unisex,Black,Silver,Casual,Casual / Daily,All Season,18-35,699,"{S,M,L,XL}",14,tshirts_02.jpg,Butterfly Black Tee — t-shirt from the MIRRORA demo collection.
+SR-D039,Good Things Take Time Tee,Shirt,T-Shirt,Unisex,Maroon,White,Casual,Casual / Daily,All Season,18-35,799,"{S,M,L,XL}",17,tshirts_03.jpg,Good Things Take Time Tee — t-shirt from the MIRRORA demo collection.
+SR-D040,Lavender Flower Tee,Shirt,T-Shirt,Unisex,Lavender,Pink,Casual,Casual / Daily,All Season,18-35,899,"{S,M,L,XL}",20,tshirts_04.jpg,Lavender Flower Tee — t-shirt from the MIRRORA demo collection.

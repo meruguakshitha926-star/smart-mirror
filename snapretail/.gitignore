@@ -1,0 +1,25 @@
+.venv/
+venv/
+.env
+.env.local
+__pycache__/
+*.pyc
+logs/
+
+# Runtime snapshots — QR codes, PDF reports (contain customer data)
+snapshots/pdf/*.pdf
+snapshots/qr/*.png
+snapshots/tryon/*
+snapshots/*.jpg
+
+# Admin-uploaded product photos (user data, not source)
+web/static/uploads/products/*
+!web/static/uploads/products/.gitkeep
+
+# Private customer reference images and designer deliverables
+/uploads/custom_orders/*
+!/uploads/custom_orders/.gitkeep
+
+# OS / editor cruft
+.DS_Store
+*.swp

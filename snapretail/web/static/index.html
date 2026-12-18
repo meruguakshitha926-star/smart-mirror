@@ -1,0 +1,827 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#F6F1E8" />
+<title>NIRNA MIRRORA — AI Smart Fashion Mirror</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css?v=mirrora5" />
+</head>
+<body class="theme-customer">
+
+<div class="app" id="app">
+
+  <!-- Customer chrome (logo + nav) -->
+  <header class="customer-chrome" id="customerChrome" hidden>
+    <div class="mirrora-logo" aria-label="NIRNA MIRRORA">
+      <span class="mirrora-logo-mark">NIRNA</span>
+      <span class="mirrora-logo-sub">MIRRORA</span>
+    </div>
+    <nav class="customer-chrome-nav" aria-label="Quick navigation">
+      <button class="chrome-link" type="button" data-nav="landing">Home</button>
+      <button class="chrome-link chrome-cart" type="button" id="headerCartBtn">
+        Cart <span id="headerCartCount" class="cart-count" hidden>0</span>
+      </button>
+    </nav>
+  </header>
+
+  <nav class="flow-stepper" id="flowStepper" hidden aria-label="Experience progress">
+    <ol class="flow-stepper-list">
+      <li class="flow-step" data-flow-step="welcome"><span>Welcome</span></li>
+      <li class="flow-step" data-flow-step="capture"><span>Capture</span></li>
+      <li class="flow-step" data-flow-step="analyse"><span>Analyse</span></li>
+      <li class="flow-step" data-flow-step="discover"><span>Discover</span></li>
+      <li class="flow-step" data-flow-step="tryon"><span>Try On</span></li>
+      <li class="flow-step" data-flow-step="cart"><span>Cart</span></li>
+      <li class="flow-step" data-flow-step="checkout"><span>Checkout</span></li>
+    </ol>
+  </nav>
+
+  <!-- ================================================================
+       LANDING
+  ================================================================= -->
+  <section class="view view-landing" data-view="landing">
+    <header class="landing-topbar">
+      <div class="mirrora-logo mirrora-logo-hero" aria-label="NIRNA MIRRORA">
+        <span class="mirrora-logo-mark">NIRNA</span>
+        <span class="mirrora-logo-sub">MIRRORA</span>
+      </div>
+    </header>
+    <div class="landing-grid">
+      <div class="landing-copy">
+        <span class="eyebrow">AI Smart Fashion Mirror</span>
+        <h1 class="brand-title">See Yourself In Every Style</h1>
+        <p class="landing-tagline">Step in front of the mirror, capture your look, and discover sarees, dresses, and accessories curated for your skin tone and style—then try them on virtually before you buy.</p>
+
+        <div class="landing-actions">
+          <button class="role-card role-card-primary" type="button" data-nav="customer-login">
+            <span class="role-label">Start Experience</span>
+            <span class="role-sub">Continue as Customer</span>
+          </button>
+          <button class="role-card role-card-admin" type="button" data-nav="admin-login">
+            <span class="role-label">Admin Login</span>
+            <span class="role-sub">Manage Products</span>
+          </button>
+          <button class="role-card role-card-admin" type="button" data-nav="designer-login">
+            <span class="role-label">Designer Login</span>
+            <span class="role-sub">View Assigned Projects</span>
+          </button>
+        </div>
+      </div>
+      <div class="landing-hero" role="presentation" aria-hidden="true">
+        <div class="landing-hero-frame"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       CUSTOMER LOGIN (profile)
+  ================================================================= -->
+  <section class="view view-narrow" data-view="customer-login" hidden>
+    <button class="back-link" type="button" data-nav="landing">&larr; Back</button>
+    <div class="card form-card">
+      <span class="eyebrow">Welcome</span>
+      <h2 class="card-title">Your Style Journey</h2>
+      <p class="card-sub">Tell us a little about you so we can personalize recommendations.</p>
+
+      <form id="customerForm" novalidate>
+        <label class="field">
+          <span class="field-label">Name</span>
+          <input type="text" id="custName" name="name" maxlength="100" required autocomplete="name" />
+          <span class="field-error" id="err-custName"></span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Age</span>
+          <input type="number" id="custAge" name="age" min="5" max="120" required inputmode="numeric" />
+          <span class="field-error" id="err-custAge"></span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Gender</span>
+          <select id="custGender" name="gender" required>
+            <option value="" disabled selected>Select Gender</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+            <option value="Other">Other</option>
+            <option value="Prefer not to say">Prefer not to say</option>
+          </select>
+          <span class="field-error" id="err-custGender"></span>
+        </label>
+
+        <div class="form-status" id="customerFormStatus" role="alert" hidden></div>
+
+        <button class="btn btn-accent btn-block" type="submit" id="customerContinueBtn">Continue &rarr;</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       CAMERA / CAPTURE
+  ================================================================= -->
+  <section class="view view-capture" data-view="camera" hidden>
+    <header class="view-header view-header-left">
+      <button class="back-link" type="button" data-nav="customer-login">&larr; Change profile</button>
+      <span class="eyebrow">Step 1 · Capture</span>
+      <h1 class="app-h1">Capture Your Photo</h1>
+      <p class="subhead" id="cameraGreeting">Capture a photo so we can find styles that suit you.</p>
+    </header>
+
+    <main class="capture-layout">
+      <aside class="capture-tips card card-flat" aria-label="Photo tips">
+        <h2 class="tips-title">For best results</h2>
+        <ul class="tips-list">
+          <li><strong>Good lighting</strong> — face a window or soft store lights.</li>
+          <li><strong>Full outfit visible</strong> — stand back so we see your look.</li>
+          <li><strong>Stand straight</strong> — relaxed posture, camera at chest height.</li>
+        </ul>
+      </aside>
+
+      <section class="camera-panel" aria-label="Camera">
+        <div class="mirror-frame" id="mirrorFrame">
+          <div class="mirror-glass">
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="captureCanvas" hidden></canvas>
+            <canvas id="poseOverlayCanvas" class="pose-overlay" aria-hidden="true"></canvas>
+
+            <div class="mirror-placeholder" id="mirrorPlaceholder">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 15.5a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M3 8.5A2.5 2.5 0 015.5 6h1.4a1.5 1.5 0 001.3-.75l.6-1A1.5 1.5 0 0110.1 3.5h3.8a1.5 1.5 0 011.3.75l.6 1a1.5 1.5 0 001.3.75h1.4A2.5 2.5 0 0121 8.5v8A2.5 2.5 0 0118.5 19h-13A2.5 2.5 0 013 16.5v-8z" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+              <p>Your camera preview will appear here</p>
+            </div>
+
+            <img id="capturedPreview" alt="Captured photo" hidden />
+            <span class="live-dot" id="liveDot" hidden>● live</span>
+          </div>
+        </div>
+
+        <div class="controls capture-controls" role="group" aria-label="Camera controls">
+          <button id="startBtn" class="btn btn-primary" type="button">Camera</button>
+          <button id="stopBtn" class="btn btn-ghost" type="button" disabled>Stop</button>
+          <button id="captureBtn" class="btn btn-accent btn-capture" type="button" disabled aria-label="Capture photo">●</button>
+          <button id="retakeBtn" class="btn btn-ghost" type="button" hidden>Retake</button>
+        </div>
+
+        <div class="status-message" id="statusMessage" role="status" hidden></div>
+
+        <div class="detection-card" id="detectionCard" hidden>
+          <h3 class="detection-title">Quick scan</h3>
+          <div class="detection-row">
+            <div class="detection-item">
+              <span class="detection-label">Skin tone</span>
+              <span class="swatch" id="skinSwatch"></span>
+            </div>
+            <div class="detection-item">
+              <span class="detection-label">Garment color</span>
+              <span class="swatch" id="garmentSwatch"></span>
+            </div>
+            <div class="detection-item">
+              <span class="detection-label">Clothing type</span>
+              <span class="detection-value" id="clothingType">—</span>
+            </div>
+          </div>
+          <button id="recommendBtn" class="btn btn-accent btn-block" type="button" disabled>View Recommendations</button>
+        </div>
+      </section>
+
+      <aside class="capture-side card card-flat" aria-label="Upload">
+        <h2 class="tips-title">Or upload</h2>
+        <p class="capture-side-note">Use a recent full-length photo if you prefer not to use the camera.</p>
+        <p class="capture-side-note subtle">Start the camera, then tap the gold capture button when you are ready.</p>
+      </aside>
+    </main>
+
+    <footer class="app-footer">
+      <p>Your photo is analyzed in memory and never stored. Works best in good lighting, facing the camera.</p>
+    </footer>
+  </section>
+
+  <!-- ================================================================
+       RESULTS (AI Analysis + Recommendations)
+  ================================================================= -->
+  <section class="view view-results" data-view="results" hidden>
+    <main class="results-shell" id="resultsShell">
+
+      <div class="loading-state card" id="resultsLoading">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Analyzing your outfit and matching it to our collection…</p>
+      </div>
+
+      <div class="error-state-full card" id="resultsError" hidden>
+        <p id="resultsErrorText"></p>
+        <button class="btn btn-ghost" type="button" data-nav="camera">Try Again</button>
+      </div>
+
+      <div id="resultsContent" hidden>
+        <header class="results-header">
+          <div class="results-header-top">
+            <div>
+              <span class="eyebrow">Your Style Insights</span>
+              <h1 class="greeting" id="greetingText">Hi there</h1>
+              <p class="results-sub">Personalized profile from your photo</p>
+            </div>
+            <button class="btn btn-ghost btn-sm cart-btn" type="button" id="viewCartBtn">
+              Cart <span id="cartCount" class="cart-count" hidden>0</span>
+            </button>
+          </div>
+          <div class="profile-chip-row" id="profileChipRow"></div>
+        </header>
+
+        <div class="results-two-col">
+          <section class="rec-section card" id="colorsSection">
+            <h2>Colors That Suit You</h2>
+            <ul class="pill-list" id="colorList"></ul>
+          </section>
+
+          <section class="rec-section card rec-section-wide">
+            <h2>Recommended For You</h2>
+            <div class="category-pills" aria-hidden="true">
+              <span class="category-pill is-active">All</span>
+              <span class="category-pill">Sarees</span>
+              <span class="category-pill">Dresses</span>
+              <span class="category-pill">Shirts &amp; Tops</span>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+          </section>
+        </div>
+
+        <section class="rec-section card custom-design-section">
+          <div class="custom-design-heading">
+            <div>
+              <span class="eyebrow">Made for you</span>
+              <h2>Design Your Outfit</h2>
+              <p class="admin-hint">Share your vision and our fashion team will create a custom design for you.</p>
+            </div>
+          </div>
+          <form id="customOrderForm" class="custom-order-form" novalidate>
+            <div class="custom-order-fields">
+              <label class="field"><span class="field-label">Outfit Type</span>
+                <select name="outfit_type" required>
+                  <option value="">Choose an outfit</option>
+                  <option>Saree</option><option>Lehenga</option><option>Gown</option>
+                  <option>Dress</option><option>Blouse</option><option>Kurti</option><option>Other</option>
+                </select>
+              </label>
+              <label class="field"><span class="field-label">Color</span>
+                <input type="color" name="color" value="#9c3150" required />
+              </label>
+              <label class="field"><span class="field-label">Fabric</span>
+                <input name="fabric" list="customFabricOptions" placeholder="Silk, velvet, cotton…" maxlength="120" required />
+                <datalist id="customFabricOptions">
+                  <option value="Silk"></option><option value="Velvet"></option><option value="Cotton"></option>
+                  <option value="Georgette"></option><option value="Chiffon"></option><option value="Organza"></option>
+                </datalist>
+              </label>
+              <label class="field"><span class="field-label">Style</span>
+                <input name="style" list="customStyleOptions" placeholder="Classic, contemporary…" maxlength="120" required />
+                <datalist id="customStyleOptions">
+                  <option value="Classic"></option><option value="Contemporary"></option><option value="Minimal"></option>
+                  <option value="Royal"></option><option value="Indo-western"></option>
+                </datalist>
+              </label>
+              <label class="field"><span class="field-label">Stones</span>
+                <input name="stones" list="customStoneOptions" placeholder="None, kundan, sequins…" maxlength="120" required />
+                <datalist id="customStoneOptions">
+                  <option value="None"></option><option value="Mirror work"></option><option value="Kundan"></option>
+                  <option value="Sequins"></option><option value="Pearls"></option><option value="Crystals"></option>
+                </datalist>
+              </label>
+              <label class="field"><span class="field-label">Embroidery</span>
+                <input name="embroidery" list="customEmbroideryOptions" placeholder="None, zari, threadwork…" maxlength="120" required />
+                <datalist id="customEmbroideryOptions">
+                  <option value="None"></option><option value="Zari"></option><option value="Threadwork"></option>
+                  <option value="Chikankari"></option><option value="Resham"></option><option value="Mirror embroidery"></option>
+                </datalist>
+              </label>
+              <label class="field field-wide"><span class="field-label">Additional Notes</span>
+                <textarea name="notes" rows="3" maxlength="2000" placeholder="Fit, occasion, or any details you'd like your designer to know"></textarea>
+              </label>
+              <label class="field field-wide"><span class="field-label">Reference Images (up to 5)</span>
+                <input type="file" name="reference_images" accept="image/jpeg,image/png,image/webp" multiple />
+                <span class="field-hint">JPEG, PNG or WEBP. Maximum 5 MB per image.</span>
+              </label>
+            </div>
+            <div class="form-status" id="customOrderStatus" role="status" hidden></div>
+            <button class="btn btn-accent" type="submit" id="customOrderSubmitBtn">Generate My Outfit</button>
+          </form>
+          <div class="outfit-preview" id="outfitPreview" hidden>
+            <div class="outfit-preview-grid">
+              <figure class="outfit-preview-fig">
+                <img id="outfitGarmentImg" alt="AI-generated garment preview" />
+                <figcaption>Your generated outfit</figcaption>
+              </figure>
+              <figure class="outfit-preview-fig" id="outfitTryonFig" hidden>
+                <img id="outfitTryonImg" alt="Virtual try-on result" />
+                <figcaption>On you</figcaption>
+              </figure>
+            </div>
+            <p class="admin-hint" id="outfitPreviewNote"></p>
+            <div class="form-status" id="outfitPreviewStatus" role="status" hidden></div>
+            <div class="outfit-actions" id="outfitPreviewActions">
+              <button class="btn btn-accent" type="button" id="outfitTryonBtn">Try It On</button>
+              <button class="btn btn-ghost" type="button" id="outfitRegenBtn">Regenerate</button>
+              <button class="btn btn-ghost" type="button" id="outfitRetryTryonBtn" hidden>Retry Try-On</button>
+              <button class="btn btn-accent" type="button" id="outfitContinueBtn" hidden>Continue</button>
+              <button class="btn btn-accent" type="button" id="outfitSendBtn" hidden>Send to Designer</button>
+              <button class="btn btn-ghost" type="button" id="outfitSendSkipBtn" hidden>Send to Designer without try-on</button>
+            </div>
+            <input type="file" id="outfitTryonFileInput" accept="image/jpeg,image/png,image/webp" hidden />
+          </div>
+          <div class="customer-design-orders" id="customerDesignOrders"></div>
+        </section>
+
+        <section class="rec-section card" id="lookSection" hidden>
+          <h2>Complete the Look</h2>
+          <div class="look-row" id="lookRow"></div>
+          <p class="look-total" id="lookTotal"></p>
+        </section>
+
+        <section class="rec-section card" id="tipsSection">
+          <h2>Styling Tips</h2>
+          <ul class="tip-list" id="tipList"></ul>
+        </section>
+
+        <section class="rec-section card" id="outfitSection" hidden>
+          <h2>Outfit Ideas</h2>
+          <ul class="outfit-list" id="outfitList"></ul>
+        </section>
+
+        <div class="results-actions">
+          <button class="btn btn-ghost" type="button" id="downloadReportBtn">Download Report (PDF)</button>
+          <button class="btn btn-accent" type="button" data-nav="tryon-studio">Virtual Try-On</button>
+          <button class="btn btn-primary" type="button" data-nav="camera">Try Another Outfit</button>
+          <button class="btn btn-ghost" type="button" data-nav="landing">Back to Home</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ================================================================
+       TRY-ON MODAL
+  ================================================================= -->
+  <div class="modal-overlay" id="tryonModal" hidden>
+    <div class="modal-card modal-card-wide">
+      <button class="modal-close" type="button" id="tryonCloseBtn" aria-label="Close">&times;</button>
+      <h3 id="tryonTitle">Try This Look</h3>
+
+      <div class="tryon-modal-layout">
+        <div class="tryon-preview-col">
+          <div class="tryon-body" id="tryonBody">
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Generating your virtual try-on…</p>
+          </div>
+          <div class="realistic-tryon-block" id="realisticTryonBlock">
+            <button class="btn btn-primary btn-sm" type="button" id="realisticTryonBtn">Generate Realistic Try-On</button>
+            <p class="size-note">Uses AI to generate a more realistic render. May take a little longer, and isn't always available.</p>
+            <div id="realisticTryonResult"></div>
+          </div>
+        </div>
+
+        <aside class="tryon-sidebar">
+          <div class="size-recommend-block" id="sizeRecommendBlock">
+            <h4 class="tryon-sidebar-title">Size &amp; fit</h4>
+            <div class="size-recommend-controls">
+              <label class="size-height-label">
+                Height (cm, optional)
+                <input type="number" id="sizeHeightInput" min="100" max="230" placeholder="e.g. 165" />
+              </label>
+              <button class="btn btn-ghost btn-sm" type="button" id="sizeRecommendBtn">Get Size Recommendation</button>
+            </div>
+            <div class="size-recommend-result" id="sizeRecommendResult"></div>
+            <div class="add-to-cart-row">
+              <select id="cartSizeSelect" aria-label="Size"></select>
+              <button class="btn btn-accent btn-sm" type="button" id="addToCartBtn">Add to Cart</button>
+            </div>
+            <p class="size-note" id="addToCartMsg"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       VIRTUAL TRY-ON STUDIO
+  ================================================================= -->
+  <section class="view view-tryon" data-view="tryon-studio" hidden>
+    <header class="view-header view-header-split">
+      <div>
+        <button class="back-link" type="button" data-nav="results">&larr; Back to recommendations</button>
+        <span class="eyebrow">Virtual Try-On</span>
+        <h1 class="app-h1">See It On You</h1>
+        <p class="subhead">Add a photo, then tap any item to preview it on you.</p>
+      </div>
+      <button class="btn btn-ghost btn-sm cart-btn" type="button" id="studioViewCartBtn">Cart <span id="studioCartCount" class="cart-count" hidden>0</span></button>
+    </header>
+
+    <main class="studio-layout">
+      <section class="fitting-panel card" aria-label="Your photo">
+        <div class="fitting-canvas" id="fittingCanvas">
+          <img id="fittingImage" alt="Your photo for try-on" hidden />
+          <video id="studioVideo" autoplay playsinline muted hidden></video>
+          <canvas id="studioCaptureCanvas" hidden></canvas>
+          <canvas id="studioArCanvas" class="pose-overlay contain" aria-hidden="true"></canvas>
+
+          <div class="fitting-empty" id="fittingEmpty">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 15.5a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M3 8.5A2.5 2.5 0 015.5 6h1.4a1.5 1.5 0 001.3-.75l.6-1A1.5 1.5 0 0110.1 3.5h3.8a1.5 1.5 0 011.3.75l.6 1a1.5 1.5 0 001.3.75h1.4A2.5 2.5 0 0121 8.5v8A2.5 2.5 0 0118.5 19h-13A2.5 2.5 0 013 16.5v-8z" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+            <p>Upload a photo or use your camera to begin.</p>
+          </div>
+
+          <div class="fitting-loading" id="fittingLoading" hidden>
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Creating your virtual try-on…</p>
+          </div>
+        </div>
+
+        <div class="status-message" id="studioStatus" role="status" hidden></div>
+
+        <div class="controls" id="studioPhotoControls" role="group" aria-label="Photo controls">
+          <button class="btn btn-primary" type="button" id="studioUploadBtn">Upload Photo</button>
+          <button class="btn btn-ghost" type="button" id="studioCameraBtn">Use Camera</button>
+          <input type="file" id="studioFileInput" accept="image/jpeg,image/png,image/webp" hidden />
+        </div>
+
+        <div class="controls" id="studioCameraControls" role="group" aria-label="Camera controls" hidden>
+          <button class="btn btn-primary" type="button" id="studioCaptureBtn">Capture Photo</button>
+          <button class="btn btn-ghost" type="button" id="studioCameraCancelBtn">Cancel</button>
+        </div>
+
+        <div class="controls" id="studioResultControls" hidden>
+          <button class="btn btn-ghost" type="button" id="studioNewPhotoBtn">Use a Different Photo</button>
+        </div>
+
+        <div class="size-recommend-block" id="studioSizeRecommendBlock" hidden>
+          <h4 class="tryon-sidebar-title">Size recommendation</h4>
+          <div class="size-recommend-controls">
+            <label class="size-height-label">
+              Height (cm, optional)
+              <input type="number" id="studioSizeHeightInput" min="100" max="230" placeholder="e.g. 165" />
+            </label>
+            <button class="btn btn-ghost btn-sm" type="button" id="studioSizeRecommendBtn">Get Size Recommendation</button>
+          </div>
+          <div class="size-recommend-result" id="studioSizeRecommendResult"></div>
+          <div class="add-to-cart-row">
+            <select id="studioCartSizeSelect" aria-label="Size"></select>
+            <button class="btn btn-accent" type="button" id="studioAddToCartBtn">Add to Cart</button>
+          </div>
+          <p class="size-note" id="studioAddToCartMsg"></p>
+        </div>
+
+        <div class="realistic-tryon-block" id="studioRealisticTryonBlock" hidden>
+          <button class="btn btn-primary btn-sm" type="button" id="studioRealisticTryonBtn">Generate Realistic Try-On</button>
+          <p class="size-note">Uses AI to generate a more realistic render. May take a little longer, and isn't always available.</p>
+          <div id="studioRealisticTryonResult"></div>
+        </div>
+      </section>
+
+      <section class="asset-drawer card" aria-label="Clothing and accessories">
+        <h2 class="asset-drawer-title">Choose a piece</h2>
+        <div class="tryon-tabs" id="tryonTabs" role="tablist"></div>
+        <div class="product-grid asset-drawer-grid" id="assetDrawerGrid">
+          <p class="asset-drawer-empty">Loading products…</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Your photo is used only for this preview and is never stored. This is a quick proportional preview, not a photorealistic render.</p>
+    </footer>
+  </section>
+
+  <!-- ================================================================
+       CART (full page)
+  ================================================================= -->
+  <section class="view view-cart" data-view="cart" hidden>
+    <header class="view-header view-header-left">
+      <button class="back-link" type="button" data-nav="tryon-studio">&larr; Continue shopping</button>
+      <span class="eyebrow">Your bag</span>
+      <h1 class="app-h1">Cart</h1>
+    </header>
+    <main class="cart-page card">
+      <div id="cartBody">
+        <p class="size-note">Loading your cart…</p>
+      </div>
+    </main>
+  </section>
+
+  <!-- ================================================================
+       CHECKOUT (demo payment UI)
+  ================================================================= -->
+  <section class="view view-checkout" data-view="checkout" hidden>
+    <header class="view-header view-header-left">
+      <button class="back-link" type="button" data-nav="cart">&larr; Back to cart</button>
+      <span class="eyebrow">Checkout</span>
+      <h1 class="app-h1">Complete Your Order</h1>
+      <p class="subhead">Demo checkout — no real payment is processed.</p>
+    </header>
+    <main class="checkout-layout">
+      <div class="card checkout-methods">
+        <h2 class="checkout-heading">Payment method</h2>
+        <div class="payment-options" role="radiogroup" aria-label="Payment method">
+          <label class="payment-option">
+            <input type="radio" name="payMethod" value="upi" checked />
+            <span class="payment-option-body">
+              <strong>UPI / QR</strong>
+              <span class="payment-option-sub">Scan at the counter or show this screen</span>
+            </span>
+            <span class="payment-qr-demo" aria-hidden="true"></span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payMethod" value="card" />
+            <span class="payment-option-body">
+              <strong>Card</strong>
+              <span class="payment-option-sub">Tap or insert card (demo)</span>
+            </span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payMethod" value="counter" />
+            <span class="payment-option-body">
+              <strong>Pay at Counter</strong>
+              <span class="payment-option-sub">Take your cart summary to staff</span>
+            </span>
+          </label>
+        </div>
+        <button class="btn btn-accent btn-block" type="button" id="checkoutCompleteDemoBtn">Confirm Order (Demo)</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- ================================================================
+       ORDER SUCCESS
+  ================================================================= -->
+  <section class="view view-success" data-view="order-success" hidden>
+    <main class="success-shell card">
+      <span class="success-icon" aria-hidden="true">✓</span>
+      <h1 class="app-h1">Thank You!</h1>
+      <p class="subhead">Your demo order is complete. Visit the counter if you chose pay-in-store.</p>
+      <button class="btn btn-accent" type="button" data-nav="landing">Back to Home</button>
+    </main>
+  </section>
+
+  <!-- ================================================================
+       ADMIN LOGIN
+  ================================================================= -->
+  <section class="view view-narrow view-admin-login" data-view="admin-login" hidden>
+    <button class="back-link" type="button" data-nav="landing">&larr; Back</button>
+    <div class="card form-card">
+      <div class="mirrora-logo mirrora-logo-compact" aria-label="NIRNA MIRRORA">
+        <span class="mirrora-logo-mark">NIRNA</span>
+        <span class="mirrora-logo-sub">MIRRORA</span>
+      </div>
+      <span class="eyebrow">Administration</span>
+      <h2 class="card-title">Admin Login</h2>
+      <p class="card-sub">Manage catalog, inventory, and product images.</p>
+
+      <form id="adminLoginForm" novalidate>
+        <label class="field">
+          <span class="field-label">Username</span>
+          <input type="text" id="adminUsername" name="username" required autocomplete="username" />
+        </label>
+        <label class="field">
+          <span class="field-label">Password</span>
+          <input type="password" id="adminPassword" name="password" required autocomplete="current-password" />
+        </label>
+
+        <div class="form-status" id="adminLoginStatus" role="alert" hidden></div>
+
+        <button class="btn btn-accent btn-block" type="submit" id="adminLoginBtn">Log In</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       DESIGNER LOGIN
+  ================================================================= -->
+  <section class="view view-narrow view-admin-login" data-view="designer-login" hidden>
+    <button class="back-link" type="button" data-nav="landing">&larr; Back</button>
+    <div class="card form-card">
+      <div class="mirrora-logo mirrora-logo-compact" aria-label="NIRNA MIRRORA">
+        <span class="mirrora-logo-mark">NIRNA</span>
+        <span class="mirrora-logo-sub">MIRRORA</span>
+      </div>
+      <span class="eyebrow">Fashion Studio</span>
+      <h2 class="card-title">Designer Login</h2>
+      <p class="card-sub">Sign in to view your assigned custom design projects.</p>
+      <form id="designerLoginForm" novalidate>
+        <label class="field"><span class="field-label">Username</span>
+          <input type="text" id="designerUsername" required autocomplete="username" />
+        </label>
+        <label class="field"><span class="field-label">Password</span>
+          <input type="password" id="designerPassword" required autocomplete="current-password" />
+        </label>
+        <div class="form-status" id="designerLoginStatus" role="alert" hidden></div>
+        <button class="btn btn-accent btn-block" type="submit" id="designerLoginBtn">Log In</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       ADMIN DASHBOARD
+  ================================================================= -->
+  <section class="view view-admin" data-view="admin-dashboard" hidden>
+    <div class="admin-shell">
+      <aside class="admin-sidebar">
+        <div class="admin-brand">
+          <span class="mirrora-logo-mark">NIRNA</span>
+          <span class="admin-brand-sub">Admin</span>
+        </div>
+        <nav class="admin-nav">
+          <button class="admin-nav-item active" type="button" data-admin-tab="dashboard">Dashboard</button>
+          <button class="admin-nav-item" type="button" data-admin-tab="products">Products</button>
+          <button class="admin-nav-item" type="button" data-admin-tab="add-product">Add Product</button>
+          <button class="admin-nav-item" type="button" data-admin-tab="inventory">Inventory</button>
+          <button class="admin-nav-item" type="button" data-admin-tab="custom-orders">Custom Orders</button>
+          <button class="admin-nav-item admin-nav-logout" type="button" id="adminLogoutBtn">Logout</button>
+        </nav>
+      </aside>
+
+      <main class="admin-main">
+
+        <div class="admin-tab-panel" data-admin-panel="dashboard">
+          <h1 class="admin-h1">Dashboard</h1>
+          <div class="stat-grid" id="statGrid">
+            <div class="stat-card"><span class="stat-label">Total Products</span><span class="stat-value" id="statTotal">—</span></div>
+            <div class="stat-card"><span class="stat-label">Active Products</span><span class="stat-value" id="statActive">—</span></div>
+            <div class="stat-card stat-warn"><span class="stat-label">Low Stock</span><span class="stat-value" id="statLow">—</span></div>
+            <div class="stat-card stat-danger"><span class="stat-label">Out of Stock</span><span class="stat-value" id="statOut">—</span></div>
+          </div>
+          <div class="admin-dashboard-grid">
+            <section class="admin-panel-card">
+              <h2 class="admin-h2">Recent Products</h2>
+              <div class="admin-recent-list" id="adminRecentList">
+                <p class="admin-hint">Products will appear here after loading.</p>
+              </div>
+            </section>
+            <section class="admin-panel-card admin-chart-card">
+              <h2 class="admin-h2">Inventory Status</h2>
+              <div class="inventory-donut" id="adminInventoryChart" aria-hidden="true"></div>
+              <ul class="inventory-donut-legend">
+                <li><span class="legend-dot legend-in"></span> In stock</li>
+                <li><span class="legend-dot legend-low"></span> Low stock</li>
+                <li><span class="legend-dot legend-out"></span> Out of stock</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+
+        <div class="admin-tab-panel" data-admin-panel="products" hidden>
+          <div class="admin-panel-header">
+            <h1 class="admin-h1">Product Management</h1>
+            <button class="btn btn-accent" type="button" data-admin-tab="add-product">+ Add Product</button>
+          </div>
+          <div class="admin-toolbar">
+            <input type="search" id="productSearch" placeholder="Search by name or ID…" />
+            <select id="productStatusFilter">
+              <option value="all">All statuses</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table" id="productTable">
+              <thead>
+                <tr>
+                  <th></th><th>ID</th><th>Name</th><th>Category</th><th>Gender</th>
+                  <th>Color</th><th>Price</th><th>Sizes</th><th>Stock</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-tab-panel" data-admin-panel="add-product" hidden>
+          <h1 class="admin-h1" id="productFormTitle">Add Product</h1>
+          <form id="productForm" class="product-form card" novalidate>
+            <input type="hidden" id="pf-editing-id" value="" />
+            <div class="product-form-layout">
+              <label class="field product-image-upload">
+                <span class="field-label">Product Image</span>
+                <div class="image-upload-zone">
+                  <input type="file" id="pf-image" accept="image/jpeg,image/png,image/webp" />
+                  <p class="image-upload-hint">Drop an image here or click to browse</p>
+                  <img id="pf-image-preview" class="image-preview" hidden alt="Current product image" />
+                </div>
+              </label>
+              <div class="product-form-grid">
+                <label class="field"><span class="field-label">Product ID</span><input type="text" id="pf-product-id" required /></label>
+                <label class="field"><span class="field-label">Product Name</span><input type="text" id="pf-product-name" required /></label>
+                <label class="field"><span class="field-label">Category</span><input type="text" id="pf-category" required placeholder="Saree, Dress, Shirt, Footwear…" /></label>
+                <label class="field"><span class="field-label">Sub-category / Saree Type</span><input type="text" id="pf-sub-category" placeholder="e.g. Banarasi Silk Saree" /></label>
+                <label class="field">
+                  <span class="field-label">Gender</span>
+                  <select id="pf-gender" required>
+                    <option value="">Select</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Unisex">Unisex</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </label>
+                <label class="field"><span class="field-label">Primary Color</span><input type="text" id="pf-primary-color" required /></label>
+                <label class="field"><span class="field-label">Secondary Color</span><input type="text" id="pf-secondary-color" /></label>
+                <label class="field"><span class="field-label">Style</span><input type="text" id="pf-style" /></label>
+                <label class="field"><span class="field-label">Occasion</span><input type="text" id="pf-occasion" /></label>
+                <label class="field"><span class="field-label">Season</span><input type="text" id="pf-season" /></label>
+                <label class="field"><span class="field-label">Age Group</span><input type="text" id="pf-age-group" placeholder="18-35" /></label>
+                <label class="field"><span class="field-label">Price (₹)</span><input type="number" id="pf-price" min="0" step="0.01" required /></label>
+                <label class="field"><span class="field-label">Stock Quantity</span><input type="number" id="pf-stock" min="0" step="1" required /></label>
+                <label class="field"><span class="field-label">Available Sizes</span><input type="text" id="pf-sizes" placeholder="S, M, L (or Free Size)" /></label>
+                <label class="field"><span class="field-label">Fabric</span><input type="text" id="pf-fabric" placeholder="Silk, Cotton, Banarasi Silk…" /></label>
+                <label class="field"><span class="field-label">Pattern</span><input type="text" id="pf-pattern" placeholder="Floral Print, Bandhani, Designer…" /></label>
+                <label class="field">
+                  <span class="field-label">Blouse Piece Included</span>
+                  <select id="pf-blouse-piece">
+                    <option value="">N/A</option>
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                  </select>
+                </label>
+                <label class="field field-wide"><span class="field-label">Description</span><textarea id="pf-description" rows="3"></textarea></label>
+              </div>
+            </div>
+
+            <div class="form-status" id="productFormStatus" role="alert" hidden></div>
+
+            <div class="product-form-actions">
+              <button type="button" class="btn btn-ghost" id="productFormCancelBtn" hidden>Cancel</button>
+              <button type="submit" class="btn btn-accent" id="productFormSubmitBtn">Save Product</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-tab-panel" data-admin-panel="inventory" hidden>
+          <h1 class="admin-h1">Inventory</h1>
+          <div class="inventory-legend">
+            <span class="legend-dot legend-in"></span> In Stock
+            <span class="legend-dot legend-low"></span> Low Stock
+            <span class="legend-dot legend-out"></span> Out of Stock
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table" id="inventoryTable">
+              <thead><tr><th>ID</th><th>Name</th><th>Stock</th><th>Status</th></tr></thead>
+              <tbody id="inventoryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-tab-panel" data-admin-panel="custom-orders" hidden>
+          <div class="admin-panel-header">
+            <div><h1 class="admin-h1">Custom Orders</h1><p class="admin-hint">Assign requests, review submitted designs, and manage your designer team.</p></div>
+          </div>
+          <section class="admin-panel-card designer-team-panel">
+            <h2 class="admin-h2">Designer Team</h2>
+            <form id="designerCreateForm" class="designer-create-form">
+              <label class="field"><span class="field-label">Username</span><input name="username" maxlength="80" required /></label>
+              <label class="field"><span class="field-label">Temporary Password</span><input name="password" type="password" minlength="8" maxlength="200" required autocomplete="new-password" /></label>
+              <button class="btn btn-accent" type="submit" id="designerCreateBtn">Add Designer</button>
+            </form>
+            <div class="form-status" id="designerCreateStatus" role="status" hidden></div>
+            <div id="designerTeamList" class="designer-team-list"></div>
+          </section>
+          <div id="adminCustomOrders" class="custom-order-list"></div>
+        </div>
+
+      </main>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       FASHION DESIGNER DASHBOARD
+  ================================================================= -->
+  <section class="view view-admin" data-view="designer-dashboard" hidden>
+    <div class="admin-shell">
+      <aside class="admin-sidebar">
+        <div class="admin-brand">
+          <span class="mirrora-logo-mark">NIRNA</span>
+          <span class="admin-brand-sub">Fashion Studio</span>
+        </div>
+        <nav class="admin-nav">
+          <button class="admin-nav-item active" type="button" id="designerProjectsNav">Assigned Projects</button>
+          <button class="admin-nav-item admin-nav-logout" type="button" id="designerLogoutBtn">Logout</button>
+        </nav>
+      </aside>
+      <main class="admin-main designer-main">
+        <div class="admin-panel-header">
+          <div><span class="eyebrow">Fashion Studio</span><h1 class="admin-h1">Assigned Projects</h1></div>
+          <button class="btn btn-ghost" type="button" id="designerRefreshBtn">Refresh</button>
+        </div>
+        <div id="designerProjectList" class="custom-order-list"></div>
+      </main>
+    </div>
+  </section>
+
+</div>
+
+<script type="module" src="/pose_tracker.js"></script>
+<script src="/garment_ar.js"></script>
+<script src="/app.js?v=mirrora5"></script>
+</body>
+</html>

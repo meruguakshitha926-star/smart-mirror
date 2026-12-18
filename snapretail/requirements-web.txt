@@ -1,0 +1,70 @@
+# Requirements for the WEB deployment of SnapRetail Smart Store.
+#
+# Same AI/vision stack as requirements.txt (YOLO11 pose + seg, OpenCV,
+# scikit-learn KMeans, OpenRouter over requests), swapping opencv-python
+# for the headless build since the server never calls cv2.imshow.
+# Now also includes PostgreSQL, PDF/QR, and admin auth (bcrypt + JWT) —
+# the SnapRetail Store catalog, admin panel, and customer profiles all
+# depend on the database.
+
+# --- Web server ---
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+pydantic>=2.6.0
+
+# --- Core vision / inference (same models as the desktop app) ---
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+ultralytics>=8.3.0
+opencv-python-headless>=4.10.0
+torch>=2.2.0
+torchvision>=0.17.0
+numpy>=1.26.0,<2.0.0
+scikit-learn>=1.4.0
+
+# --- OpenRouter AI recommendations (product selection reasoning) ---
+requests>=2.31.0
+
+# --- Virtual try-on: 100% free, local, no API key ---
+# rembg cuts the garment out of its product photo (one-time ~4.5MB
+# model download from GitHub releases, cached locally after that).
+# onnxruntime runs that model on CPU. No paid API, no account.
+rembg>=2.0.55
+onnxruntime>=1.17.0
+
+# mediapipe: used ONLY for the earring/accessory try-on category, to
+# find ear-anchor landmarks on the shopper's face (see
+# ai/free_tryon.py calculate_accessory_position). CPU-only, no GPU
+# required. Its Face Landmarker model (~a few MB) is a one-time
+# download on first earring try-on, cached locally after that — same
+# pattern as rembg above. Tested against mediapipe 0.10.33 on
+# Python 3.12; that release ships only the newer Tasks API (no
+# `mediapipe.solutions`), which is what ai/free_tryon.py uses.
+mediapipe>=0.10.14
+
+# --- Database (SnapRetail Store catalog, customer profiles, admin users) ---
+psycopg2-binary>=2.9.9
+
+# --- Admin authentication ---
+bcrypt>=4.1.0
+PyJWT>=2.9.0
+
+# --- Product image validation ---
+Pillow>=10.2.0
+
+# --- PDF / QR reports ---
+reportlab>=4.1.0
+qrcode[pil]>=7.4.2
+
+# --- Realistic AI Try-On (Step D): calls a FREE external GPU Space
+# running a pretrained IDM-VTON/CatVTON model — never runs locally.
+# gradio_client is the official, free, MIT-licensed client for calling
+# any public Hugging Face Space's API (handles the queueing/upload
+# protocol). Only used if TRYON_SPACE_ID is set in .env; if left
+# blank, this dependency simply sits unused and nothing breaks. See
+# ai/tryon_provider.py.
+gradio_client>=1.4.0
+
+# --- Utilities ---
+python-dotenv>=1.0.1
